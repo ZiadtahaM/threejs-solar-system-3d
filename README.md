@@ -1,5 +1,7 @@
 # Three.js Solar System 3D
 
+**Live demo:** https://ziadtaham.github.io/threejs-solar-system-3d/
+
 A Vite-powered **Three.js** study that renders a small textured solar-system scene with orbit-style interaction. The implementation assembles a sun, Mercury, Venus, Earth, Mars, and a moon using geometry, material, lighting, texture loading, and per-frame animation code.
 
 > This is a visual learning prototype, not an astronomically accurate simulation or an educational authority on orbital mechanics.
