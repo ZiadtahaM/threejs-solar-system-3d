@@ -1,13 +1,73 @@
 <!DOCTYPE html>
-<html>
-	<head>
-		<meta charset="utf-8">
-		<link rel="icon" href="data:,">
-		<title>Solar System — Three.js</title>
-		<script type="module" crossorigin src="./assets/index-CVkDDgZf.js"></script>
-		<link rel="stylesheet" crossorigin href="./assets/index-BTzhfVTa.css">
-	</head>
-	<body>
-        <canvas class="threejs"></canvas>
-	</body>
-</html> 
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Solar System Explorer — three.js</title>
+  <meta name="description" content="An interactive three.js solar system: eight planets on real orbital periods, NASA fact-sheet numbers, click a planet to fly to it." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-CochItDi.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BkzEwgsM.css">
+</head>
+<body>
+  <canvas class="threejs"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="labels" id="labels" aria-hidden="true"></div>
+
+  <header class="hud top">
+    <div class="brand">
+      <span class="orb" aria-hidden="true"></span>
+      <div>
+        <h1>Solar System Explorer</h1>
+        <p>Eight planets, real orbital periods. Sizes and gaps compressed to fit.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="about-btn" class="ghost" type="button">About the scene</button>
+    </div>
+  </header>
+
+  <nav class="rail" id="rail" aria-label="Bodies"></nav>
+
+  <aside class="card" id="card" aria-live="polite"></aside>
+
+  <footer class="bar">
+    <div class="bar-group">
+      <button id="play" class="pill primary" type="button">Pause</button>
+      <button id="reset" class="pill" type="button">Free view</button>
+    </div>
+    <div class="bar-group speed">
+      <span class="lbl">Speed</span>
+      <input id="speed" type="range" min="0" max="100" value="34" aria-label="Simulation speed" />
+      <span class="val" id="speedval">1×</span>
+    </div>
+    <div class="bar-group toggles">
+      <label class="chk"><input id="orbits" type="checkbox" checked /> <span>Orbits</span></label>
+      <label class="chk"><input id="labels-toggle" type="checkbox" checked /> <span>Labels</span></label>
+    </div>
+  </footer>
+
+  <div class="modal hidden" id="about" role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <div class="modal-inner">
+      <button class="close" id="about-close" type="button" aria-label="Close">×</button>
+      <h2 id="about-title">What you are looking at</h2>
+      <p>A three.js scene built from scratch: sun, eight planets, Earth's moon and Saturn's rings, each orbiting at a speed proportional to its real orbital period. Click a planet, or a name in the left rail, to fly the camera to it. Drag to orbit, scroll to zoom.</p>
+      <h3>What is real</h3>
+      <ul>
+        <li>Orbital periods, diameters, mean distance from the Sun and day length come from NASA's planetary fact sheet.</li>
+        <li>Relative orbital speed follows those periods: Mercury laps Neptune many times over.</li>
+      </ul>
+      <h3>What is not</h3>
+      <ul>
+        <li>Body sizes and orbital gaps are compressed so the whole system fits one screen. Nothing here is to scale.</li>
+        <li>Orbits are circular, not elliptical, and inclinations are ignored.</li>
+        <li>Surfaces use public texture maps; the gas giants are drawn procedurally in the browser.</li>
+      </ul>
+      <p class="muted">Built with three.js and Vite. No backend, no tracking, no external data calls at runtime.</p>
+    </div>
+  </div>
+
+</body>
+</html>
